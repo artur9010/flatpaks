@@ -78,6 +78,27 @@ modules:
           version-query: .tag_name
           url-query: .assets[] | select(.name | endswith("-zipapp.tar")) | .browser_download_url
 
+  # Some recomps want exactly Python 3.12 (MK8-online's tools step looks for python3.12), and
+  # the SDK has a newer one. altinstall adds python3.12 and pip3.12 and leaves python3 alone.
+  - name: python3.12
+    config-opts:
+      - --with-ensurepip=install
+    no-make-install: true
+    post-install:
+      - make altinstall
+    cleanup:
+      - /lib/python3.12/test
+      - /lib/python3.12/config-3.12-*/libpython3.12.a
+    sources:
+      - type: archive
+        url: https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz
+        sha256: b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c
+        x-checker-data:
+          type: html
+          url: https://www.python.org/ftp/python/
+          version-pattern: '>(3\.12\.\d+)/<'
+          url-template: https://www.python.org/ftp/python/$version/Python-$version.tar.xz
+
   - name: recomplauncher
     buildsystem: simple
     build-options:
