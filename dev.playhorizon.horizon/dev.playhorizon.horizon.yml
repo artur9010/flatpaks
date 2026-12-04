@@ -39,8 +39,8 @@ modules:
       # The release build, not a source build: Microsoft sign-in and CurseForge need the
       # client id and API key that only the project's release workflow builds in.
       - type: archive
-        url: https://dl.playhorizon.dev/launcher%400.2.108/horizon-launcher-linux-x86_64.tar.gz
-        sha256: a97f787bfbce69bf56f37a69bf449e0d9a7ef74dfbcb907865a913b22691a365
+        url: https://dl.playhorizon.dev/launcher%400.2.109-mirror.3/horizon-launcher-linux-x86_64.tar.gz
+        sha256: b14cb7ada3c58f0b40e708262c016b4ec81841cd28b982fc9dac70694b458f6f
         strip-components: 0
         only-arches:
           - x86_64

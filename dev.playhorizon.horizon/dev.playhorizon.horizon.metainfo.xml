@@ -50,6 +50,9 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.2.109-mirror.3" date="2026-12-04">
+      <description/>
+    </release>
     <release version="0.2.108" date="2026-11-24">
       <url type="details">https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.108</url>
       <description></description>
