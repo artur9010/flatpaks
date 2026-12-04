@@ -51,9 +51,13 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="13.1.0" date="2026-12-04">
+      <url type="details">https://github.com/phantomptr/ps5upload/releases/tag/v13.1.0</url>
+      <description></description>
+    </release>
     <release version="13.0.5" date="2026-11-29">
       <url type="details">https://github.com/phantomptr/ps5upload/releases/tag/v13.0.5</url>
-      <description></description>
+      <description/>
     </release>
     <release version="13.0.1" date="2026-11-28">
       <url type="details">https://github.com/phantomptr/ps5upload/releases/tag/v13.0.1</url>
