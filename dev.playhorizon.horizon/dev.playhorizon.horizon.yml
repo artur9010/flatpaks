@@ -15,8 +15,6 @@ finish-args:
   - --socket=pulseaudio
   # GPU, and controllers: gilrs reads /dev/input, DualSense rumble and lights need /dev/hidraw*
   - --device=all
-  # The launcher prepares the game from the player's own Minecraft install
-  - --filesystem=~/.minecraft:ro
   # Discord Rich Presence
   - --filesystem=xdg-run/app/com.discordapp.Discord:create
   # /app is read-only: updates come through Flatpak, the launcher must not replace itself
@@ -41,19 +39,11 @@ modules:
       # The release build, not a source build: Microsoft sign-in and CurseForge need the
       # client id and API key that only the project's release workflow builds in.
       - type: archive
-        url: https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.108/horizon-launcher-linux-x86_64.tar.gz
+        url: https://dl.playhorizon.dev/launcher%400.2.108/horizon-launcher-linux-x86_64.tar.gz
         sha256: a97f787bfbce69bf56f37a69bf449e0d9a7ef74dfbcb907865a913b22691a365
         strip-components: 0
         only-arches:
           - x86_64
-        x-checker-data:
-          type: json
-          url: https://api.github.com/repos/horizon-rust/horizon/releases?per_page=100
-          version-query: '[.[] | select(.tag_name | startswith("launcher@"))][0].tag_name
-            | sub("^launcher@"; "")'
-          url-query: '[.[] | select(.tag_name | startswith("launcher@"))][0].assets[]
-            | select(.name == "horizon-launcher-linux-x86_64.tar.gz") | .browser_download_url'
-          is-main-source: true
       - type: file
         url: https://raw.githubusercontent.com/horizon-rust/horizon/6d586e2b2368e1bcc6e312cbdf51565cf7e3730b/packaging/linux/horizon-launcher.desktop
         sha256: 436447e5ce86e144d744cf8f0e57aaeb2fe7f16e35cf62f4a3c7a56b0b0ddf31
