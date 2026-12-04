@@ -18,6 +18,12 @@ finish-args:
   - --device=all
   # Proton (through umu-run) runs 32-bit code
   - --allow=multiarch
+  # umu-run keeps the Steam Runtime in ~/.local/share/umu, and pressure-vessel starts the game's
+  # container on the host through the Flatpak portal, so the host has to see the same folder.
+  # Without it the runtime lands in the sandbox's tmpfs and bwrap can't find its files.
+  - --filesystem=xdg-data/umu:create
+  # One /dev/shm for all the app's instances, which pressure-vessel wants (flatpak#4214)
+  - --allow=per-app-dev-shm
   # Tray icon and notifications
   - --talk-name=org.kde.StatusNotifierWatcher
   - --talk-name=org.freedesktop.Notifications
