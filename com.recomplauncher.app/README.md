@@ -29,3 +29,22 @@ flatpak override --user --reset com.recomplauncher.app
 ```
 
 `--reset` clears all of your overrides for this app, not only this one.
+
+## Recomp-specific issues
+
+### MK8-online
+
+**Low frame rate on AMD integrated graphics.** Races run at 10–20 fps, and the menu at 60. MK8-online shares the first 1 GB of the game's memory with the GPU (a host memory import). With AMD's Linux driver, that memory is a userptr buffer, and the kernel invalidates it whenever its page protections change. Each time, the driver waits for the GPU and sets the buffer up again. Turning the import off makes the game copy vertex data instead, which an integrated GPU handles easily, since it uses system memory anyway:
+
+```
+flatpak override --user --env=LARECOMP_VK_NO_GMEM=1 com.recomplauncher.app
+```
+
+This took races from 10–20 fps to 45–60 fps. Remove it with `flatpak override --user --unset-env=LARECOMP_VK_NO_GMEM com.recomplauncher.app`. Raising or removing the import cap (`MK8_GMEM_MB=1280` or `0`) didn't help: `0` brought races down to 1–6 fps.
+
+Tested with MK8-online 0.7.0 on:
+
+- Framework Laptop 13, AMD Ryzen 5 7640U with Radeon 760M (RADV PHOENIX), 27 GiB of RAM available to the system
+- NixOS 26.11, Linux 7.3.4, KDE Plasma on Wayland
+- Flatpak 1.18.4, Mesa 26.2.8 (`org.freedesktop.Platform.GL.default` 26.08)
+- Fullscreen at 2112x1188, rendered at 1920x1080 and upscaled with FSR 1

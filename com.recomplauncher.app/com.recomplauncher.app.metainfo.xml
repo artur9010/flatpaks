@@ -57,6 +57,16 @@
     <control>gamepad</control>
   </supports>
   <releases>
+    <release version="0.95.0-beta.1-mk8" date="2026-12-05">
+      <url type="details">https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1</url>
+      <description>
+        <p>Same RecompLauncher version, with packaging fixes for recomps like MK8-online:</p>
+        <ul>
+          <li>Ships clang, lld and llvm-ar for recomps that build themselves</li>
+          <li>Proton gets an X11 display and keeps the Steam Runtime on the host</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.95.0-beta.1" date="2026-12-03">
       <url type="details">https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1</url>
       <description></description>
