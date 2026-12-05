@@ -12,7 +12,9 @@ finish-args:
   - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
+  # Not fallback-x11: Proton draws through X11 even on Wayland, and without a display Wine's
+  # desktop never starts, so Windows recomps hang before their first window
+  - --socket=x11
   - --socket=pulseaudio
   # GPU, and controllers: gilrs reads /dev/input, PlayStation pads are read through /dev/hidraw*
   - --device=all
