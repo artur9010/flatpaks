@@ -6,17 +6,26 @@ runtime-version: '51'
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.llvm23
 command: recomplauncher
 finish-args:
   - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
+  # Not fallback-x11: Proton draws through X11 even on Wayland, and without a display Wine's
+  # desktop never starts, so Windows recomps hang before their first window
+  - --socket=x11
   - --socket=pulseaudio
   # GPU, and controllers: gilrs reads /dev/input, PlayStation pads are read through /dev/hidraw*
   - --device=all
   # Proton (through umu-run) runs 32-bit code
   - --allow=multiarch
+  # umu-run keeps the Steam Runtime in ~/.local/share/umu, and pressure-vessel starts the game's
+  # container on the host through the Flatpak portal, so the host has to see the same folder.
+  # Without it the runtime lands in the sandbox's tmpfs and bwrap can't find its files.
+  - --filesystem=xdg-data/umu:create
+  # One /dev/shm for all the app's instances, which pressure-vessel wants (flatpak#4214)
+  - --allow=per-app-dev-shm
   # Tray icon and notifications
   - --talk-name=org.kde.StatusNotifierWatcher
   - --talk-name=org.freedesktop.Notifications
@@ -98,6 +107,22 @@ modules:
           url: https://www.python.org/ftp/python/
           version-pattern: '>(3\.12\.\d+)/<'
           url-template: https://www.python.org/ftp/python/$version/Python-$version.tar.xz
+
+  # Recomps that build themselves (MK8-online) compile with clang and link with lld, which the
+  # SDK lacks. SDK extensions aren't there at runtime, so copy clang, lld and llvm-ar out of the
+  # llvm23 one. Its binaries find libLLVM and the clang headers through $ORIGIN/../lib.
+  - name: llvm
+    buildsystem: simple
+    build-commands:
+      - mkdir -p ${FLATPAK_DEST}/lib/llvm/bin ${FLATPAK_DEST}/lib/llvm/lib
+      - cd /usr/lib/sdk/llvm23/bin && cp -a clang clang++ clang-[0-9]* ld.lld lld llvm-ar ${FLATPAK_DEST}/lib/llvm/bin/
+      - cd /usr/lib/sdk/llvm23/lib && cp -a libLLVM*.so* libclang-cpp.so* clang ${FLATPAK_DEST}/lib/llvm/lib/
+      - for tool in clang clang++ ld.lld llvm-ar; do ln -s ../lib/llvm/bin/$tool ${FLATPAK_DEST}/bin/$tool; done
+      # Fail the build, not the game's setup, when a tool or library MK8-online checks for is missing
+      - printf '#include <vector>\nint main() { return std::vector<int>{0}[0]; }\n' > check.cpp
+      - ${FLATPAK_DEST}/bin/clang++ --target=x86_64-linux-gnu -march=x86-64-v2 -fuse-ld=lld check.cpp -o check && ./check
+      - command -v cmake pkg-config curl tar
+      - pkg-config --print-errors --exists vulkan shaderc libavformat libavcodec libavutil libswscale x11 wayland-client alsa libpulse libpipewire-0.3
 
   - name: recomplauncher
     buildsystem: simple
