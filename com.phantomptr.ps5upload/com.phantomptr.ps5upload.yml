@@ -50,8 +50,8 @@ modules:
       - install -Dm644 usr/lib/PS5Upload/LICENSE -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}
     sources:
       - type: file
-        url: https://github.com/phantomptr/ps5upload/releases/download/v13.1.7/PS5Upload-13.1.7-linux-x64.deb
-        sha256: 04300d1c4051ad9c7293203dae363d5916484f3e1cd2060ecd73083a4b582290
+        url: https://github.com/phantomptr/ps5upload/releases/download/v13.1.20/PS5Upload-13.1.20-linux-x64.deb
+        sha256: 82dafcf17b27458226077783633453c1eabe9e8bd73e8a1b9dc379cbf7c6c9fa
         dest-filename: ps5upload.deb
         x-checker-data:
           type: json
