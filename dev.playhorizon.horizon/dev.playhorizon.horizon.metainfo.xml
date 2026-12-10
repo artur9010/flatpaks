@@ -50,6 +50,9 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.2.109-mirror.5" date="2026-12-08">
+      <description/>
+    </release>
     <release version="0.2.109-mirror.3" date="2026-12-04">
       <description/>
     </release>
