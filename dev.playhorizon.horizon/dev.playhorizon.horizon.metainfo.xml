@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>dev.playhorizon.horizon</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>LGPL-3.0-or-later</project_license>
   <name>Horizon</name>
   <summary>Launcher for Horizon, Minecraft: Java Edition rewritten in Rust</summary>
   <developer id="dev.playhorizon">
@@ -50,6 +50,10 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.2.109" date="2026-12-10">
+      <url type="details">https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.109</url>
+      <description/>
+    </release>
     <release version="0.2.109-mirror.5" date="2026-12-08">
       <description/>
     </release>
