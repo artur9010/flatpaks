@@ -57,6 +57,10 @@
     <control>gamepad</control>
   </supports>
   <releases>
+    <release version="0.95.0-beta.2" date="2026-12-12">
+      <url type="details">https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.2</url>
+      <description></description>
+    </release>
     <release version="0.95.0-beta.1-mk8" date="2026-12-05">
       <url type="details">https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1</url>
       <description>
@@ -69,7 +73,7 @@
     </release>
     <release version="0.95.0-beta.1" date="2026-12-03">
       <url type="details">https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1</url>
-      <description></description>
+      <description/>
     </release>
     <release version="0.90.0-beta.70" date="2026-11-28">
       <url type="details">https://github.com/elripalda/RecompLauncher/releases/tag/v0.90.0-beta.70</url>
