@@ -50,6 +50,10 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.2.110" date="2026-12-14">
+      <url type="details">https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.110</url>
+      <description></description>
+    </release>
     <release version="0.2.109" date="2026-12-10">
       <url type="details">https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.109</url>
       <description/>
@@ -62,7 +66,7 @@
     </release>
     <release version="0.2.108" date="2026-11-24">
       <url type="details">https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.108</url>
-      <description></description>
+      <description/>
     </release>
     <release version="0.2.107" date="2026-11-22">
       <url type="details">https://github.com/horizon-rust/horizon/releases/tag/launcher%400.2.107</url>
