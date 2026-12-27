@@ -148,8 +148,8 @@ modules:
       # The source zip attached to the release: upstream's git tags all point at one older commit.
       # Asset names don't follow a fixed pattern, so it's found by its -source.zip ending.
       - type: archive
-        url: https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.1/RecompLauncher-0.95.0-beta.1-source.zip
-        sha256: 29722662ac03536a16aa1169cd160e9df2a4d17e64bc6798cd64dac94761ba89
+        url: https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.3/RecompLauncher-0.95.0-beta.3-source.zip
+        sha256: 301ef0bd662d6ebbdbe1472f59b0f8db4f9d628bd425bb95faf2ea8488814f1c
         x-checker-data:
           type: json
           # Every release is a prerelease, so /releases/latest has nothing
